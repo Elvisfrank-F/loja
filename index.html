@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@elvisfrank.sci — Estante Oficial &amp; Edições</title>
+  <meta name="description" content="Livros e edições recomendadas nos episódios de ciência, IA, matemática e ficção científica real do canal @elvisfrank.sci." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    :root {
+      --bg-deep: #060913;
+      --bg-card: rgba(13, 19, 34, 0.84);
+      --cyan: #00E5FF;
+      --crimson: #FF3B5C;
+      --amber: #FFB020;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: #E6EDF7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(0, 229, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(255, 59, 92, 0.11), transparent 40%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-mono-sci {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 14px 36px -12px rgba(0, 229, 255, 0.22);
+    }
+
+    .avatar-ring {
+      background: linear-gradient(135deg, #00E5FF 0%, #3B82F6 48%, #FF3B5C 100%);
+      padding: 3px;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.32), 0 0 42px rgba(255, 59, 92, 0.18);
+    }
+
+    .book-spine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-spine::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.35) 100%);
+      pointer-events: none;
+    }
+
+    .filter-btn.active {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: rgba(0, 229, 255, 0.65);
+      color: #E0FCFF;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+    }
+
+    .pulse-dot {
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Barra superior minimalista -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/70 bg-[#060913]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a id="brandHomeLink" href="#/" class="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white">
+        <span class="pulse-dot inline-block h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#00E5FF]"></span>
+        <span class="font-mono-sci text-cyan-300">@elvisfrank.sci</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="navEstanteBtn" type="button" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/80 hover:text-white">Estante</button>
+        <a href="#aviso-afiliado" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/80 hover:text-white">Transparência</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HOME (ESTANTE COMPLETA DO CANAL)                              -->
+    <!-- ===================================================================== -->
+    <div id="homeView">
+      <!-- Hero do Canal -->
+      <section class="relative mb-10 overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-b from-[#0D1528]/95 to-[#080D1B]/95 p-6 text-center shadow-2xl sm:p-10">
+        <div class="mx-auto flex flex-col items-center">
+          <div class="avatar-ring mb-4 h-24 w-24 rounded-full sm:h-28 sm:w-28">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Avatar do canal @elvisfrank.sci"
+              class="h-full w-full rounded-full object-cover"
+            />
+          </div>
+
+          <span class="font-mono-sci mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-cyan-300">
+            <i data-lucide="sparkles" class="h-3 w-3"></i>
+            Estante Oficial do Canal
+          </span>
+
+          <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Elvisfrank<span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-rose-400 bg-clip-text text-transparent">.Science</span>
+          </h1>
+
+          <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Ciência, Inteligência Artificial, Matemática e ficção científica real. Clique em qualquer livro para comparar todas as edições disponíveis (Kindle, Capa Comum, Capa Dura e Inglês) em um só lugar.
+          </p>
+
+          <!-- Redes do Canal -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <a href="https://www.youtube.com/@elvisfrank.sci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-rose-400/60 hover:text-white">
+              <i data-lucide="youtube" class="h-3.5 w-3.5 text-rose-400"></i>
+              YouTube
+            </a>
+            <a href="https://www.instagram.com/elvisfrank.sci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-pink-400/60 hover:text-white">
+              <i data-lucide="instagram" class="h-3.5 w-3.5 text-pink-400"></i>
+              Instagram
+            </a>
+            <a href="https://www.tiktok.com/@elvisfrank.sci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white">
+              <i data-lucide="clapperboard" class="h-3.5 w-3.5 text-cyan-400"></i>
+              TikTok
+            </a>
+            <a href="https://www.kwai.com/@elvisfrank.sci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-white">
+              <i data-lucide="play-circle" class="h-3.5 w-3.5 text-amber-400"></i>
+              Kwai
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destaque do Episódio Mais Recente -->
+      <section id="destaque" class="mb-10">
+        <div class="glass-card relative overflow-hidden rounded-3xl border-rose-500/35 p-5 sm:p-7">
+          <div class="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-rose-500/10 blur-3xl"></div>
+          <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div class="flex items-start gap-4">
+              <button type="button" id="featuredCoverBtn" aria-label="Abrir edições de Superinteligência" class="group relative h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-rose-400/45 bg-slate-950 shadow-lg transition hover:border-cyan-400/70 sm:h-36 sm:w-28">
+                <img
+                  src="assets/img/superinteligencia_livros/foto1.jpg"
+                  alt="Capa do livro Superinteligência de Nick Bostrom"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span class="font-mono-sci absolute left-1.5 top-1.5 rounded bg-slate-950/85 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-300 backdrop-blur-sm">EP. 03</span>
+              </button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-sci rounded-md bg-rose-500/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-rose-300">
+                    Episódio Novo • 3 Opções
+                  </span>
+                  <span class="text-xs font-medium text-cyan-300">O Problema dos Clipes de Papel</span>
+                </div>
+                <h2 class="mt-1.5 text-lg font-bold text-white sm:text-xl">
+                  Superinteligência: Caminhos, Perigos, Estratégias
+                </h2>
+                <p class="mt-1 max-w-xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  Compare todas as versões do livro de Nick Bostrom em uma única aba: <strong class="text-white">Kindle PT-BR</strong>, <strong class="text-white">Edição Física Original em Inglês</strong> (Capa Comum / Capa Dura) e <strong class="text-white">Edição Física em Português</strong> (Relógio D'Água).
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="font-mono-sci rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-200">Kindle PT: R$ 33,68</span>
+                  <span class="font-mono-sci rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-200">Inglês Capa Comum: R$ 112,55</span>
+                  <span class="font-mono-sci rounded-lg border border-amber-400/25 bg-slate-900/80 px-2.5 py-1 text-[11px] font-semibold text-slate-200">Inglês Capa Dura: R$ 171,27</span>
+                  <span class="font-mono-sci rounded-lg border border-rose-400/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-200">Físico PT: R$ 600,40</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
+              <button id="openFeaturedPageBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110">
+                <i data-lucide="layers" class="h-4 w-4"></i>
+                Ver todas as edições
+              </button>
+              <a id="featuredAmazonLink" href="https://link.amazon/B0fyFKzu6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white">
+                <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
+                Ir direto para o Kindle
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra de Busca & Filtros -->
+      <section id="estante" class="mb-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Livros por Episódio</h2>
+            <p id="resultsCount" class="mt-0.5 text-xs text-slate-400">Mostrando 8 leituras recomendadas</p>
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar livro, autor ou episódio..."
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20"
+            />
+          </div>
+        </div>
+
+        <div id="filterBar" class="mt-4 flex flex-wrap gap-2">
+          <button type="button" data-category="all" class="filter-btn active rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50">
+            Todos
+          </button>
+          <button type="button" data-category="ia" class="filter-btn rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50">
+            Inteligência Artificial
+          </button>
+          <button type="button" data-category="cosmos" class="filter-btn rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50">
+            Cosmos &amp; Física
+          </button>
+          <button type="button" data-category="math" class="filter-btn rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50">
+            Matemática &amp; Lógica
+          </button>
+        </div>
+      </section>
+
+      <!-- Grid de Livros -->
+      <section id="booksGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></section>
+
+      <!-- Estado vazio -->
+      <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center">
+        <p class="text-sm font-semibold text-slate-200">Nenhum livro encontrado para esse filtro.</p>
+        <button id="clearFiltersBtn" type="button" class="mt-3 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+          Limpar busca e filtros
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: PÁGINA DEDICADA DO LIVRO (EX: #/livro/superinteligencia)      -->
+    <!-- ===================================================================== -->
+    <div id="bookPageView" class="hidden">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button id="backToHomeBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white">
+          <i data-lucide="arrow-left" class="h-4 w-4 text-cyan-300"></i>
+          Voltar para a Estante
+        </button>
+
+        <button id="copyBookPageUrlBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+          <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
+          Copiar link desta página
+        </button>
+      </div>
+
+      <!-- Cabeçalho do Livro -->
+      <section id="bookPageHero" class="mb-8 rounded-3xl border border-slate-800 bg-gradient-to-b from-[#0D1528]/95 to-[#080D1B]/95 p-6 shadow-2xl sm:p-8"></section>
+
+      <!-- Lista de Todas as Edições do Livro -->
+      <section class="mb-8">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white sm:text-xl">Escolha a edição que melhor combina com você</h2>
+            <p class="mt-0.5 text-xs text-slate-400">Todas as edições abaixo levam diretamente para a página oficial na Amazon.</p>
+          </div>
+          <span id="editionCountBadge" class="font-mono-sci rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold text-cyan-300"></span>
+        </div>
+
+        <div id="editionsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
+      </section>
+
+      <!-- Outros livros do canal -->
+      <section class="rounded-2xl border border-slate-800/90 bg-slate-900/55 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Quer ver os livros dos outros episódios?</h3>
+            <p class="mt-0.5 text-xs text-slate-400">Explore a estante completa com Floresta Negra, Basilisco de Roko e Matemática.</p>
+          </div>
+          <button id="seeAllBooksBottomBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/60 hover:text-white">
+            Ver estante completa
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Dica Kindle -->
+    <section class="mt-10 rounded-2xl border border-slate-800/90 bg-slate-900/55 p-5">
+      <div class="flex items-start gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">
+          <i data-lucide="smartphone" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Dica: dá para ler a versão Kindle no celular</h3>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-300">
+            Você não precisa ter um aparelho Kindle para comprar e-books. Basta baixar o app gratuito do Kindle no Android ou iOS — e se preferir o livro impresso na estante, escolha uma das edições físicas acima.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com Aviso Obrigatório Amazon Associados -->
+  <footer id="aviso-afiliado" class="border-t border-slate-800/80 bg-[#04070F]/90 px-4 py-8 text-center">
+    <div class="mx-auto max-w-3xl space-y-2">
+      <p class="text-xs font-semibold text-slate-300">
+        Como associado da Amazon, eu ganho com compras qualificadas.
+      </p>
+      <p class="text-[11px] leading-relaxed text-slate-400">
+        Ao comprar através dos links desta página, você apoia a produção dos vídeos do canal <span class="text-cyan-300">@elvisfrank.sci</span> sem pagar nada a mais por isso. Os preços, formatos e a disponibilidade dos livros são atualizados diretamente no site da Amazon.
+      </p>
+      <p class="font-mono-sci pt-2 text-[11px] text-slate-500">
+        &copy; 2026 @elvisfrank.sci — Ciência, IA &amp; Ficção Científica Real
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-cyan-400/40 bg-slate-950/95 px-4 py-2 text-xs font-semibold text-cyan-200 opacity-0 shadow-xl transition-all duration-200">
+    Link copiado!
+  </div>
+
+  <script>
+    // =========================================================================
+    // CATÁLOGO OFICIAL DE LIVROS, VERSÕES, PREÇOS DE REFERÊNCIA E LINKS AMAZON
+    // Edições feitas diretamente neste código.
+    // =========================================================================
+    const BOOKS = [
+      {
+        id: "superinteligencia",
+        episode: "EP. 03 — O Problema dos Clipes de Papel",
+        shortLabel: "SUPER\nINTELIGÊNCIA",
+        cover: "assets/img/superinteligencia_livros/foto1.jpg",
+        title: "Superinteligência: Caminhos, Perigos, Estratégias",
+        author: "Nick Bostrom",
+        category: "ia",
+        categoryLabel: "Inteligência Artificial",
+        accent: "crimson",
+        synopsis: "O livro referência sobre o futuro da Inteligência Artificial geral. Bostrom analisa como máquinas que superam a inteligência humana podem surgir e por que alinhar objetivos matemáticos aos valores humanos é o maior desafio do século.",
+        connection: "É o livro que popularizou o experimento mental dos Clipes de Papel e fundamenta o debate real de alinhamento de IA do Episódio 3.",
+        cardPrices: [
+          { label: "Kindle PT", price: "R$ 33,68" },
+          { label: "Capa Comum EN", price: "R$ 112,55" },
+          { label: "Capa Dura EN", price: "R$ 171,27" },
+          { label: "Capa Comum PT", price: "R$ 600,40" }
+        ],
+        editions: [
+          {
+            id: "super-kindle-pt",
+            cover: "assets/img/superinteligencia_livros/foto1.jpg",
+            badge: "Mais Acessível",
+            badgeStyle: "cyan",
+            format: "Kindle (Digital) — Edição Português",
+            language: "Português",
+            publisher: "Relógio D'Água • Leitura imediata",
+            note: "A forma mais econômica de ler a obra em português hoje mesmo no app gratuito do Kindle (celular, tablet ou PC).",
+            formats: [
+              { label: "Kindle (Digital)", price: "R$ 33,68", detail: "Disponível instantaneamente" }
+            ],
+            cta: "Ver Kindle na Amazon",
+            amazonUrl: "https://link.amazon/B0fyFKzu6"
+          },
+          {
+            id: "super-fisico-en",
+            cover: "assets/img/superinteligencia_livros/foto2.avif",
+            badge: "Físico Original",
+            badgeStyle: "amber",
+            format: "Superintelligence: Paths, Dangers, Strategies",
+            language: "Inglês",
+            publisher: "Oxford University Press • Compra Internacional",
+            note: "Edição original em inglês (tributos de importação inclusos). Melhor custo-benefício para ter o exemplar impresso na estante.",
+            formats: [
+              { label: "Capa Comum", price: "R$ 112,55", detail: "Compra Internacional" },
+              { label: "Capa Dura", price: "R$ 171,27", detail: "Edição rígida" },
+              { label: "CD MP3", price: "R$ 718,00", detail: "Áudio em mídia física" }
+            ],
+            cta: "Ver Edição em Inglês",
+            amazonUrl: "https://link.amazon/B0bd8Fe8C"
+          },
+          {
+            id: "super-fisico-pt",
+            cover: "assets/img/superinteligencia_livros/foto1.jpg",
+            badge: "Edição Português (Físico)",
+            badgeStyle: "crimson",
+            format: "Superinteligência: Caminhos, perigos, estratégias",
+            language: "Português",
+            publisher: "Relógio D'Água (2019) • Edição Importada",
+            note: "Edição impressa em português de Portugal (Relógio D'Água). Mesma página oferece Kindle, Capa Comum nova e exemplares usados.",
+            formats: [
+              { label: "Kindle", price: "R$ 33,68", detail: "Disponível instantaneamente" },
+              { label: "Capa Comum (Novo)", price: "R$ 600,40", detail: "Edição importada" },
+              { label: "Usado", price: "a partir de R$ 474,05", detail: "Outros vendedores" }
+            ],
+            cta: "Ver Edição Relógio D'Água",
+            amazonUrl: "https://link.amazon/B0bvQz1Ix"
+          }
+        ]
+      },
+      {
+        id: "tres-corpos",
+        episode: "EP. 01 — A Teoria da Floresta Negra",
+        shortLabel: "O PROBLEMA DOS\nTRÊS CORPOS",
+        cover: "assets/img/oproblemados3corpos/oproblemados3corpos.avif",
+        title: "Trilogia O Problema dos Três Corpos",
+        author: "Cixin Liu",
+        category: "cosmos",
+        categoryLabel: "Cosmos & Física",
+        accent: "amber",
+        synopsis: "Um dos maiores clássicos modernos da ficção científica hard. Parte de um contato secreto com uma civilização alienígena e constrói a hipótese cósmica que dá nome ao segundo volume: A Floresta Sombria.",
+        connection: "Origem direta da metáfora do universo como uma floresta escura cheia de caçadores silenciosos que exploramos no Episódio 1.",
+        cardPrices: [
+          { label: "Vol. 1 Capa Comum", price: "R$ 50,40" },
+          { label: "Vol. 2 Kindle", price: "R$ 19,90" },
+          { label: "Vol. 2 Capa Comum", price: "R$ 66,40" },
+          { label: "Vol. 3", price: "Ver na Amazon" }
+        ],
+        editions: [
+          {
+            id: "tres-corpos-vol1",
+            cover: "assets/img/oproblemados3corpos/oproblemados3corpos.avif",
+            badge: "Volume 1",
+            badgeStyle: "amber",
+            format: "O Problema dos Três Corpos",
+            language: "Português",
+            publisher: "Editora Suma • Livro 1 de 3",
+            note: "Primeiro volume da trilogia que inspirou a série da Netflix e apresenta o contato inicial e a física do problema dos três corpos.",
+            formats: [
+              { label: "Audiolivro (Audible)", price: "R$ 49,90", detail: "Disponível de imediato" },
+              { label: "Capa Comum", price: "R$ 50,40", detail: "Elegível Prime" }
+            ],
+            cta: "Ver Livro 1 na Amazon",
+            amazonUrl: "https://link.amazon/B03fU3YLZ"
+          },
+          {
+            id: "floresta-sombria-vol2",
+            cover: "assets/img/oproblemados3corpos/florestanegra.avif",
+            badge: "Volume 2 • Tema do Ep. 01",
+            badgeStyle: "crimson",
+            format: "A Floresta Sombria",
+            language: "Português",
+            publisher: "Editora Suma • Livro 2 de 3",
+            note: "O volume exato onde Cixin Liu formula a Teoria da Floresta Negra, os sófons e a cadeia de suspeita cósmica.",
+            formats: [
+              { label: "Kindle", price: "R$ 19,90", detail: "Disponível instantaneamente" },
+              { label: "Audiolivro (Audible)", price: "R$ 49,90", detail: "Disponível de imediato" },
+              { label: "Capa Comum", price: "R$ 66,40", detail: "Elegível Prime" }
+            ],
+            cta: "Ver A Floresta Sombria",
+            amazonUrl: "https://link.amazon/B02CMEzAm"
+          },
+          {
+            id: "fim-da-morte-vol3",
+            cover: "assets/img/oproblemados3corpos/fiimdamorte.avif",
+            badge: "Volume 3 • Conclusão",
+            badgeStyle: "cyan",
+            format: "O Fim da Morte",
+            language: "Português",
+            publisher: "Editora Suma • Livro 3 de 3",
+            note: "O encerramento épico da trilogia Lembrança do Passado da Terra, levando a física teórica e a escala cósmica ao limite.",
+            formats: [
+              { label: "Kindle / Capa Comum / Audiolivro", price: "Consultar", detail: "Confira os formatos e preços na Amazon" }
+            ],
+            cta: "Ver O Fim da Morte",
+            amazonUrl: "https://link.amazon/B08iKQbPZ"
+          }
+        ]
+      },
+      {
+        id: "vida-30",
+        episode: "EP. 02 — O Basilisco de Roko",
+        shortLabel: "VIDA 3.0",
+        cover: "assets/img/oserhumanonaeradaIA/vida3.0.jpg",
+        title: "Vida 3.0: O Ser Humano na Era da Inteligência Artificial",
+        author: "Max Tegmark",
+        category: "ia",
+        categoryLabel: "Inteligência Artificial",
+        accent: "cyan",
+        synopsis: "Escrito pelo físico do MIT Max Tegmark, o livro explora cenários concretos de superinteligência, simulações, objetivos desalinhados e como a IA pode redefinir consciência, trabalho e sobrevivência humana.",
+        connection: "Leitura complementar perfeita para entender os debates reais de segurança em IA por trás do experimento do Basilisco de Roko.",
+        cardPrices: [
+          { label: "PT-BR Kindle", price: "R$ 59,78" },
+          { label: "PT-BR Capa Comum", price: "R$ 62,93" },
+          { label: "ES Kindle", price: "R$ 52,90" },
+          { label: "PT-PT Capa Comum", price: "R$ 592,80" }
+        ],
+        editions: [
+          {
+            id: "vida30-pt-br",
+            cover: "assets/img/oserhumanonaeradaIA/vida3.0.jpg",
+            badge: "Recomendado (PT-BR)",
+            badgeStyle: "cyan",
+            format: "Vida 3.0: O ser humano na era da inteligência artificial",
+            language: "Português (BR)",
+            publisher: "Editora Benvirá / Reinvento • 545 págs.",
+            note: "Edição brasileira completa com leitura fluida e exemplos práticos de física, consciência e segurança em IA.",
+            formats: [
+              { label: "Kindle", price: "R$ 59,78", detail: "Disponível instantaneamente" },
+              { label: "Capa Comum", price: "R$ 62,93", detail: "Edição física nacional" }
+            ],
+            cta: "Ver Edição PT-BR",
+            amazonUrl: "https://link.amazon/B0dG86gIM"
+          },
+          {
+            id: "vida30-pt-pt",
+            cover: "assets/img/oserhumanonaeradaIA/life3.0.avif",
+            badge: "Edição Portugal",
+            badgeStyle: "crimson",
+            format: "Life 3.0: Ser-se Humano na Era da Inteligência Artificial",
+            language: "Português (PT)",
+            publisher: "Editora Dom Quixote (2019) • Importado",
+            note: "Edição europeia em português de Portugal publicada pela Dom Quixote (exemplares novos e usados).",
+            formats: [
+              { label: "Capa Comum (Novo)", price: "R$ 592,80", detail: "Importado" },
+              { label: "Usado (Como novo)", price: "R$ 284,05", detail: "Outros vendedores" }
+            ],
+            cta: "Ver Edição Dom Quixote",
+            amazonUrl: "https://link.amazon/B0e6acpPH"
+          },
+          {
+            id: "vida30-es",
+            cover: "assets/img/oserhumanonaeradaIA/vida-life3.0.avif",
+            badge: "Edição Espanhol",
+            badgeStyle: "amber",
+            format: "Vida 3.0 / Life 3.0: Qué significa ser humano en la era de la IA",
+            language: "Espanhol",
+            publisher: "Editora Taurus • 456 págs. • Compra Internacional",
+            note: "Edição em espanhol da Editora Taurus (tributos de importação inclusos na compra internacional).",
+            formats: [
+              { label: "Kindle", price: "R$ 52,90", detail: "Disponível instantaneamente" },
+              { label: "Capa Comum", price: "R$ 161,85", detail: "Compra Internacional" }
+            ],
+            cta: "Ver Edição em Espanhol",
+            amazonUrl: "https://link.amazon/B0fAsIIw3"
+          }
+        ]
+      },
+      {
+        id: "universo-casca-noz",
+        episode: "EM BREVE — EP. 04 (Física & Cosmos)",
+        shortLabel: "O UNIVERSO\nNUMA CASCA",
+        cover: "assets/img/stephenhawking/ouniversoemumacascadenoz.jpg",
+        title: "O Universo Numa Casca de Noz",
+        author: "Stephen Hawking",
+        category: "cosmos",
+        categoryLabel: "Cosmos & Física",
+        accent: "cyan",
+        synopsis: "Stephen Hawking traduz física quântica, buracos negros, teoria-M, entropia e o destino do universo para uma linguagem visual e direta, sem perder o rigor científico.",
+        connection: "Base excelente para os próximos episódios do canal sobre falso vácuo, entropia e cosmologia extrema.",
+        cardPrices: [
+          { label: "EN Audiolivro", price: "R$ 56,10" },
+          { label: "EN Capa Dura", price: "R$ 157,23" },
+          { label: "PT Usado", price: "R$ 88,41" },
+          { label: "PT Capa Comum", price: "R$ 1.142,00" }
+        ],
+        editions: [
+          {
+            id: "hawking-nutshell-pt",
+            cover: "assets/img/stephenhawking/ouniversoemumacascadenoz.jpg",
+            badge: "Edição Português",
+            badgeStyle: "cyan",
+            format: "O Universo Numa Casca de Noz",
+            language: "Português",
+            publisher: "Editora Nova Fronteira • 216 págs.",
+            note: "Edição clássica ilustrada em português. Como está esgotada nas tiragens comuns, vale conferir também os exemplares usados em bom estado.",
+            formats: [
+              { label: "Usado (Bom estado)", price: "R$ 88,41", detail: "A partir de R$ 64,90 em ofertas" },
+              { label: "Livro didático (Usado)", price: "R$ 90,25", detail: "Outros vendedores" },
+              { label: "Capa Comum (Novo)", price: "R$ 1.142,00", detail: "Compra Internacional" }
+            ],
+            cta: "Ver Edição em Português",
+            amazonUrl: "https://link.amazon/B00RvAmRI"
+          },
+          {
+            id: "hawking-nutshell-en",
+            cover: "assets/img/stephenhawking/theuniverseinanutshell.jpg",
+            badge: "Original em Inglês",
+            badgeStyle: "amber",
+            format: "The Universe in a Nutshell",
+            language: "Inglês",
+            publisher: "Bantam Books • 224 págs. • Compra Internacional",
+            note: "Edição original amplamente ilustrada em capa dura, capa comum ou audiolivro (tributos inclusos).",
+            formats: [
+              { label: "Audiolivro (Audible)", price: "R$ 56,10", detail: "Disponível de imediato" },
+              { label: "Capa Dura", price: "R$ 157,23", detail: "Compra Internacional" },
+              { label: "Capa Comum", price: "R$ 166,78", detail: "Compra Internacional" }
+            ],
+            cta: "Ver The Universe in a Nutshell",
+            amazonUrl: "https://link.amazon/B0bOTxGJu"
+          }
+        ]
+      },
+      {
+        id: "uma-breve-historia-do-tempo",
+        episode: "CLÁSSICO — Cosmos & Relatividade",
+        shortLabel: "UMA BREVE\nHISTÓRIA DO\nTEMPO",
+        cover: "assets/img/stephenhawking/umabrevehistoriadotempo.jpg",
+        title: "Uma Breve História do Tempo",
+        author: "Stephen Hawking",
+        category: "cosmos",
+        categoryLabel: "Cosmos & Física",
+        accent: "cyan",
+        synopsis: "Um dos livros de divulgação científica mais lidos da história. Hawking explica o Big Bang, buracos negros, flecha do tempo e a busca por uma teoria unificada do universo.",
+        connection: "Leitura essencial para acompanhar os temas de espaço-tempo, cosmologia e paradoxos temporais do canal.",
+        cardPrices: [
+          { label: "Kindle", price: "R$ 19,00" },
+          { label: "Capa Comum", price: "R$ 45,82" },
+          { label: "Audiolivro", price: "R$ 46,41" }
+        ],
+        editions: [
+          {
+            id: "hawking-tempo-pt",
+            cover: "assets/img/stephenhawking/umabrevehistoriadotempo.jpg",
+            badge: "Best-seller • 4,8★",
+            badgeStyle: "cyan",
+            format: "Uma Breve História do Tempo",
+            language: "Português",
+            publisher: "Editora Intrínseca • Trad. Cássio de Arantes Leite",
+            note: "Edição em português com excelente custo-benefício nas versões digital, impressa e audiolivro.",
+            formats: [
+              { label: "Kindle", price: "R$ 19,00", detail: "Disponível instantaneamente" },
+              { label: "Capa Comum", price: "R$ 45,82", detail: "Elegível Prime" },
+              { label: "Audiolivro (Audible)", price: "R$ 46,41", detail: "Disponível de imediato" }
+            ],
+            cta: "Ver na Amazon",
+            amazonUrl: "https://link.amazon/B08ESgqen"
+          }
+        ]
+      },
+      {
+        id: "stephen-hawking-biografia",
+        episode: "EXTRA — Biografia Ilustrada",
+        shortLabel: "STEPHEN\nHAWKING",
+        cover: "assets/img/stephenhawking/stephen.avif",
+        title: "Stephen Hawking (Pequenos Livros sobre Grandes Pessoas)",
+        author: "Isabel Thomas (ilust. Marianna Madriz)",
+        category: "cosmos",
+        categoryLabel: "Cosmos & Física",
+        accent: "amber",
+        synopsis: "Por que Stephen Hawking foi uma das estrelas mais brilhantes da ciência? Uma biografia ilustrada em capa dura sobre sua trajetória, superação e revolução na cosmologia.",
+        connection: "Ótima opção ilustrada para presentear ou introduzir a história de Stephen Hawking de forma leve e inspiradora.",
+        cardPrices: [
+          { label: "Capa Dura", price: "R$ 42,72" },
+          { label: "Usado", price: "a partir de R$ 30,00" }
+        ],
+        editions: [
+          {
+            id: "hawking-bio-capa-dura",
+            cover: "assets/img/stephenhawking/stephen.avif",
+            badge: "Capa Dura Ilustrada",
+            badgeStyle: "amber",
+            format: "Stephen Hawking — Capa Dura",
+            language: "Português",
+            publisher: "Série Pequenos Livros sobre Grandes Pessoas",
+            note: "Edição ilustrada em capa dura, ótima para colecionar ou presentear fãs de ciência.",
+            formats: [
+              { label: "Capa Dura (Novo)", price: "R$ 42,72", detail: "Elegível Prime" },
+              { label: "Usado (Bom estado)", price: "R$ 30,00", detail: "Outros vendedores" }
+            ],
+            cta: "Ver na Amazon",
+            amazonUrl: "https://link.amazon/B0fWgTju1"
+          }
+        ]
+      },
+      {
+        id: "einstein-espaco-tempo",
+        episode: "EXTRA — Física & Relatividade",
+        shortLabel: "EINSTEIN NO\nESPAÇO-TEMPO",
+        cover: "assets/img/Einstein/Einstein.avif",
+        title: "Einstein no Espaço-Tempo: A Vida de um Gênio em 99 Partículas",
+        author: "Samuel Graydon",
+        category: "cosmos",
+        categoryLabel: "Cosmos & Física",
+        accent: "amber",
+        synopsis: "Um retrato fascinante de Albert Einstein contado em 99 episódios marcantes — das ideias que revolucionaram o espaço-tempo até bastidores humanos pouco conhecidos.",
+        connection: "Complemento direto para quem gosta da história real por trás das equações de relatividade e da física moderna.",
+        cardPrices: [
+          { label: "Capa Comum", price: "R$ 29,90" },
+          { label: "Kindle", price: "R$ 40,84" },
+          { label: "Audiolivro", price: "R$ 0,99*" }
+        ],
+        editions: [
+          {
+            id: "einstein-99-pt",
+            cover: "assets/img/Einstein/Einstein.avif",
+            badge: "Biografia & Ciência • 4,8★",
+            badgeStyle: "amber",
+            format: "Einstein no Espaço-Tempo (99 Partículas)",
+            language: "Português",
+            publisher: "Editora Sextante • 304 págs. • Trad. André Fontenelle",
+            note: "Biografia-mosaico em 99 capítulos curtos que conecta a mente de Einstein aos grandes saltos da física.",
+            formats: [
+              { label: "Capa Comum", price: "R$ 29,90", detail: "Elegível Prime" },
+              { label: "Kindle", price: "R$ 40,84", detail: "Disponível instantaneamente" },
+              { label: "Audiolivro (Audible)", price: "R$ 0,99", detail: "Com a assinatura Audible" }
+            ],
+            cta: "Ver na Amazon",
+            amazonUrl: "https://link.amazon/B0bqgFKSw"
+          }
+        ]
+      },
+      {
+        id: "andar-bebado",
+        episode: "EXTRA — Matemática & Probabilidade",
+        shortLabel: "O ANDAR DO\nBÊBADO",
+        cover: "assets/img/oandardobebado/oandardobebado.jpg",
+        title: "O Andar do Bêbado: Como o Acaso Determina Nossas Vidas",
+        author: "Leonard Mlodinow",
+        category: "math",
+        categoryLabel: "Matemática & Lógica",
+        accent: "amber",
+        synopsis: "Como a probabilidade, a estatística e os vieses cognitivos enganam a intuição humana — do cassino até decisões científicas e históricas.",
+        connection: "Indicação essencial para quem curte a matemática por trás da Aposta de Pascal, teoria da decisão e raciocínio probabilístico.",
+        cardPrices: [
+          { label: "Kindle", price: "R$ 14,90" },
+          { label: "Audiolivro", price: "R$ 39,45" },
+          { label: "Capa Comum", price: "R$ 46,59" }
+        ],
+        editions: [
+          {
+            id: "mlodinow-pt",
+            cover: "assets/img/oandardobebado/oandardobebado.jpg",
+            badge: "1º Mais Vendido • Probabilidade",
+            badgeStyle: "amber",
+            format: "O Andar do Bêbado — Edição Comemorativa",
+            language: "Português",
+            publisher: "Editora Zahar • Trad. Diego Alfaro",
+            note: "Um dos melhores livros introdutórios de probabilidade e pensamento estatístico já escritos.",
+            formats: [
+              { label: "Kindle", price: "R$ 14,90", detail: "Disponível instantaneamente" },
+              { label: "Audiolivro (Audible)", price: "R$ 39,45", detail: "Disponível de imediato" },
+              { label: "Capa Comum", price: "R$ 46,59", detail: "Elegível Prime" }
+            ],
+            cta: "Ver na Amazon",
+            amazonUrl: "https://link.amazon/B01Iix1Jh"
+          }
+        ]
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentBookId = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2500);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function accentStyles(accent) {
+      if (accent === "crimson") {
+        return {
+          spine: "border-rose-400/40 from-slate-900 via-rose-950/75 to-slate-950",
+          coverBorder: "border-rose-400/40",
+          badge: "bg-rose-500/15 text-rose-300 border-rose-400/30",
+          ep: "text-rose-300",
+          btn: "from-rose-500 to-pink-500 text-white"
+        };
+      }
+      if (accent === "amber") {
+        return {
+          spine: "border-amber-400/40 from-slate-900 via-amber-950/70 to-slate-950",
+          coverBorder: "border-amber-400/40",
+          badge: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+          ep: "text-amber-300",
+          btn: "from-amber-400 to-orange-400 text-slate-950"
+        };
+      }
+      return {
+        spine: "border-cyan-400/40 from-slate-900 via-cyan-950/75 to-slate-950",
+        coverBorder: "border-cyan-400/40",
+        badge: "bg-cyan-500/15 text-cyan-300 border-cyan-400/30",
+        ep: "text-cyan-300",
+        btn: "from-cyan-400 to-sky-500 text-slate-950"
+      };
+    }
+
+    function renderCoverVisual(coverPath, altText, shortLabel, author, categoryLabel, accent, sizeClass) {
+      const st = accentStyles(accent);
+      if (coverPath) {
+        return `
+          <div class="relative ${sizeClass} shrink-0 overflow-hidden rounded-xl border ${st.coverBorder} bg-slate-950 shadow-lg">
+            <img
+              src="${coverPath}"
+              alt="${altText}"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+          </div>
+        `;
+      }
+      const safeLabel = shortLabel.replace(/\n/g, "<br/>");
+      return `
+        <div class="book-spine flex ${sizeClass} shrink-0 flex-col justify-between rounded-xl border bg-gradient-to-br p-2.5 shadow-md ${st.spine}">
+          <span class="font-mono-sci text-[8px] font-bold uppercase tracking-wider ${st.ep}">${categoryLabel.split(" ")[0]}</span>
+          <div>
+            <p class="text-[10px] font-extrabold leading-tight text-white">${safeLabel}</p>
+            <p class="mt-1 text-[8px] text-slate-300">${author}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function navigateToBook(bookId) {
+      const found = BOOKS.find(b => b.id === bookId);
+      if (!found) {
+        navigateHome();
+        return;
+      }
+      currentBookId = bookId;
+      if (window.location.hash !== `#/livro/${bookId}`) {
+        window.location.hash = `#/livro/${bookId}`;
+      }
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateHome() {
+      currentBookId = null;
+      if (window.location.hash && window.location.hash !== "#/") {
+        window.location.hash = "#/";
+      }
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderBooksGrid() {
+      const grid = document.getElementById("booksGrid");
+      const empty = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultsCount");
+      const featuredLink = document.getElementById("featuredAmazonLink");
+
+      const ep3 = BOOKS.find(b => b.id === "superinteligencia");
+      if (ep3 && ep3.editions[0] && featuredLink) {
+        featuredLink.href = ep3.editions[0].amazonUrl;
+      }
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = BOOKS.filter(b => {
+        const matchCat = activeCategory === "all" || b.category === activeCategory;
+        const editionsText = b.editions.map(ed => `${ed.format} ${ed.language} ${ed.publisher}`).join(" ").toLowerCase();
+        const matchSearch = !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.episode.toLowerCase().includes(q) ||
+          b.categoryLabel.toLowerCase().includes(q) ||
+          editionsText.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      countEl.textContent = filtered.length === 1
+        ? "Mostrando 1 leitura recomendada"
+        : `Mostrando ${filtered.length} leituras recomendadas`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(b => {
+        const st = accentStyles(b.accent);
+        const edCount = b.editions.length;
+        const edLabel = edCount === 1
+          ? `${b.editions[0].formats.length > 1 ? `${b.editions[0].formats.length} formatos` : "1 edição disponível"}`
+          : `${edCount} versões disponíveis`;
+        const coverHtml = renderCoverVisual(
+          b.cover,
+          `Capa de ${b.title}`,
+          b.shortLabel,
+          b.author,
+          b.categoryLabel,
+          b.accent,
+          "h-36 w-24 sm:h-40 sm:w-28"
+        );
+
+        const pricePills = (b.cardPrices || []).map(p => `
+          <span class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950/75 px-2 py-1 text-[10px] leading-none">
+            <span class="text-slate-400">${p.label}:</span>
+            <span class="font-mono-sci font-bold text-white">${p.price}</span>
+          </span>
+        `).join("");
+
+        return `
+          <article class="glass-card group flex flex-col justify-between rounded-2xl p-5">
+            <div class="flex items-start gap-4">
+              <button type="button" data-open-book="${b.id}" class="open-book-btn shrink-0 text-left" aria-label="Abrir ${b.title}">
+                ${coverHtml}
+              </button>
+              <div class="min-w-0 flex-1">
+                <p class="font-mono-sci text-[11px] font-semibold ${st.ep}">${b.episode}</p>
+                <button type="button" data-open-book="${b.id}" class="open-book-btn mt-1 text-left text-base font-bold leading-snug text-white transition hover:text-cyan-300">
+                  ${b.title}
+                </button>
+                <p class="mt-0.5 text-xs text-slate-400">por ${b.author}</p>
+                <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">${b.synopsis}</p>
+              </div>
+            </div>
+
+            ${pricePills ? `
+            <div class="mt-4">
+              <p class="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Formatos &amp; preços de referência</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${pricePills}
+              </div>
+            </div>` : ""}
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5">
+              <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${st.badge}">
+                ${edLabel}
+              </span>
+              <button type="button" data-open-book="${b.id}" class="open-book-btn inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110">
+                ${edCount > 1 ? "Ver versões" : "Ver formatos"}
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderBookPage(book) {
+      const st = accentStyles(book.accent);
+      const heroCover = renderCoverVisual(
+        book.cover,
+        `Capa de ${book.title}`,
+        book.shortLabel,
+        book.author,
+        book.categoryLabel,
+        book.accent,
+        "h-48 w-32 sm:h-52 sm:w-36"
+      );
+
+      document.getElementById("bookPageHero").innerHTML = `
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+          ${heroCover}
+
+          <div class="min-w-0 flex-1">
+            <span class="font-mono-sci inline-block rounded-md border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${st.badge}">
+              ${book.episode}
+            </span>
+            <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">${book.title}</h1>
+            <p class="mt-1 text-sm font-medium text-slate-400">Autor: ${book.author}</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">${book.synopsis}</p>
+            <div class="mt-4 rounded-xl border border-slate-800 bg-slate-900/75 p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Por que este livro está no canal</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-300">${book.connection}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const edCount = book.editions.length;
+      document.getElementById("editionCountBadge").textContent =
+        edCount === 1 ? "1 versão na Amazon" : `${edCount} versões na Amazon`;
+
+      const grid = document.getElementById("editionsGrid");
+      grid.className = edCount === 1
+        ? "grid grid-cols-1 gap-4 max-w-lg"
+        : edCount === 2
+          ? "grid grid-cols-1 gap-4 md:grid-cols-2"
+          : "grid grid-cols-1 gap-4 md:grid-cols-3";
+
+      grid.innerHTML = book.editions.map(ed => {
+        const est = accentStyles(ed.badgeStyle);
+        const edCover = ed.cover
+          ? `
+            <div class="mb-4 flex items-center gap-3.5">
+              <div class="h-24 w-16 shrink-0 overflow-hidden rounded-lg border ${est.coverBorder} bg-slate-950 shadow-md">
+                <img src="${ed.cover}" alt="${ed.format}" loading="lazy" class="h-full w-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${est.badge}">
+                  ${ed.badge}
+                </span>
+                <p class="font-mono-sci mt-1.5 text-[11px] font-semibold text-slate-400">${ed.language}</p>
+              </div>
+            </div>`
+          : `
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${est.badge}">
+                ${ed.badge}
+              </span>
+              <span class="font-mono-sci text-[11px] font-semibold text-slate-400">${ed.language}</span>
+            </div>`;
+
+        const formatsRows = (ed.formats || []).map(f => `
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-900/75 px-3 py-2">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-100">${f.label}</p>
+              ${f.detail ? `<p class="text-[10px] text-slate-400">${f.detail}</p>` : ""}
+            </div>
+            <span class="font-mono-sci shrink-0 text-sm font-extrabold text-white">${f.price}</span>
+          </div>
+        `).join("");
+
+        return `
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-5">
+            <div>
+              ${edCover}
+
+              <h3 class="text-base font-extrabold leading-snug text-white">${ed.format}</h3>
+              <p class="mt-0.5 text-xs font-medium text-cyan-300">${ed.publisher}</p>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-300">${ed.note}</p>
+
+              ${formatsRows ? `
+              <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-950/70 p-3">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90">Formatos &amp; Preços</span>
+                  <span class="text-[10px] text-slate-500">Referência</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${formatsRows}
+                </div>
+                <p class="mt-2 text-[10px] text-slate-400">Valores sujeitos a alteração — confira o preço atualizado na Amazon.</p>
+              </div>` : ""}
+            </div>
+
+            <div class="mt-5 space-y-2 border-t border-slate-800/80 pt-4">
+              <a href="${ed.amazonUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r px-4 py-2.5 text-xs font-extrabold shadow-lg transition hover:brightness-110 ${est.btn}">
+                <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
+                ${ed.cta}
+              </a>
+              <button type="button" data-copy-url="${ed.amazonUrl}" class="copy-edition-btn inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white">
+                <i data-lucide="copy" class="h-3 w-3"></i>
+                Copiar link desta edição
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderCurrentRoute() {
+      const homeEl = document.getElementById("homeView");
+      const bookEl = document.getElementById("bookPageView");
+
+      const hash = window.location.hash || "";
+      const match = hash.match(/^#\/livro\/([a-z0-9-]+)$/i);
+      const book = match ? BOOKS.find(b => b.id === match[1]) : null;
+
+      if (book) {
+        currentBookId = book.id;
+        homeEl.classList.add("hidden");
+        bookEl.classList.remove("hidden");
+        renderBookPage(book);
+      } else {
+        currentBookId = null;
+        bookEl.classList.add("hidden");
+        homeEl.classList.remove("hidden");
+        renderBooksGrid();
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("navEstanteBtn").addEventListener("click", navigateHome);
+    document.getElementById("openFeaturedPageBtn").addEventListener("click", () => navigateToBook("superinteligencia"));
+    document.getElementById("featuredCoverBtn").addEventListener("click", () => navigateToBook("superinteligencia"));
+    document.getElementById("backToHomeBtn").addEventListener("click", navigateHome);
+    document.getElementById("seeAllBooksBottomBtn").addEventListener("click", navigateHome);
+
+    document.getElementById("copyBookPageUrlBtn").addEventListener("click", () => {
+      if (!currentBookId) return;
+      const base = window.location.href.split("#")[0];
+      copyText(`${base}#/livro/${currentBookId}`, "Link direto desta página copiado!");
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderBooksGrid();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderBooksGrid();
+    });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      activeCategory = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".filter-btn").forEach(el => {
+        el.classList.toggle("active", el.dataset.category === "all");
+      });
+      renderBooksGrid();
+    });
+
+    document.getElementById("booksGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-book-btn");
+      if (!btn) return;
+      navigateToBook(btn.dataset.openBook);
+    });
+
+    document.getElementById("editionsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-edition-btn");
+      if (!btn) return;
+      copyText(btn.dataset.copyUrl, "Link da edição copiado!");
+    });
+
+    window.addEventListener("hashchange", renderCurrentRoute);
+
+    renderCurrentRoute();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
